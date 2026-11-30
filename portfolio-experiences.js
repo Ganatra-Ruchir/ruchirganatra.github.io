@@ -121,18 +121,10 @@ function numbered(n,total){return String(n).padStart(2,'0')+' / '+String(total).
  source.classList.add('ab-hidden');rack.classList.add('dvd-ready');
 })();
 
-/* The certificate wardrobe contains first-party, same-origin previews derived
-   from the user's own verified Drive certificate files. Drive sharing is unchanged. */
-(function initCertificateWardrobe(){
-var wardrobe=$('#certificateWardrobe'),shelf=$('#certificateShelf'),openBtn=$('#cabinetToggle'),viewer=$('#certificateViewer');
-var title=$('#cwViewerTitle'),issuer=$('#cwViewerIssuer'),preview=$('#cwViewerPreview'),original=$('#cwOriginal'),count=$('#cwViewerCount');
-var prev=$('#cwPrevious'),next=$('#cwNext'),close=$('#cwClose');
-var cabinetContent=$('#cwCabinetContent'),featureBtn=$('#cwFeaturedOpen'),
- featureImg=$('#cwFeaturedImage'),featureTitle=$('#cwFeaturedTitle'),featureIssuer=$('#cwFeaturedIssuer'),
- shelfPrev=$('#cwShelfPrev'),shelfNext=$('#cwShelfNext');
-if(!cabinetContent||!featureBtn||!featureImg||!featureTitle||!featureIssuer||!shelfPrev||!shelfNext)return;
-if(!wardrobe||!shelf||!viewer)return;
-var certificates=[
+/* Credential wall: real same-origin certificate previews, no carousel or cabinet. */
+(function initCredentialWall(){
+ var wall=$('#certificateWardrobe'),viewer=$('#certificateViewer');if(!wall||!viewer)return;
+ var certificates=[
  {title:'Google Analytics Certification',short:'Google Analytics',issuer:'Google',date:'Sep 2026',path:'certificates/google-analytics.pdf',type:'pdf'},
  {title:'Google Ads Measurement',short:'Ads Measurement',issuer:'Google',date:'Sep 2026',path:'certificates/google-ads.pdf',type:'pdf'},
  {title:'Getting Started with Artificial Intelligence',short:'Getting Started with AI',issuer:'IBM SkillsBuild',date:'Sep 2026',path:'certificates/ibm-ai.pdf',type:'pdf'},
@@ -144,144 +136,19 @@ var certificates=[
  {title:'AI Tools and ChatGPT Workshop',short:'AI Tools & ChatGPT',issuer:'be10X',date:'Jan 2026',path:'certificates/be10x-ai.pdf',type:'pdf'},
  {title:'Generative AI Essentials Badge',short:'Generative AI Badge',issuer:'IBM SkillsBuild',date:'2026',path:'certificates/ibm-genai-badge.pdf',type:'pdf'}
 ];
-/* Skill and value statements describe what each credential represents;
-   they do not invent work history or claim demonstrated mastery. */
-var credentialStories=[
- ['Understanding the people behind the numbers.','Analytics matters when behavior becomes a better decision—not simply another chart.'],
- ['Measure results, not just activity.','The useful question is whether a campaign created value. Clear measurement keeps attention on outcomes.'],
- ['Building AI with judgment.','Learning the foundations matters because useful systems must also be explainable, responsible and practical.'],
- ['Thinking beyond the code.','Reliable software depends on infrastructure and thoughtful systems design, not just what happens on screen.'],
- ['Turning language models into useful tools.','The exciting part is not a clever response; it is helping someone reach an answer they can verify.'],
- ['Question the data before the result.','Good analysis earns trust through clean inputs, honest methods and decisions that make sense.'],
- ['Make complex stories understandable.','A strong chart should invite questions and reveal what matters—even for someone who never writes SQL.'],
- ['Small scripts. Real leverage.','Python is a foundation for saving repetitive effort and making everyday workflows more dependable.'],
- ['Curiosity, applied with care.','New tools are worth learning when they solve actual problems, not simply because they are new.'],
- ['Learning keeps moving forward.','A credential marks progress, but its real value comes from what gets built and improved afterwards.']
-];
-var index=0,activeToken=0,lastButton=null;
-function previewPath(c){return 'certificates/previews/'+c.path.split('/').pop().replace(/\.(?:pdf|png)$/i,'.webp');}
-function showDoors(open){
- var wasOpen=wardrobe.classList.contains('cw-is-open');
- wardrobe.classList.toggle('cw-is-open',open);
- cabinetContent.inert=!open;
- cabinetContent.toggleAttribute('inert',!open);
- featureBtn.disabled=!open;
- shelfPrev.disabled=!open;
- shelfNext.disabled=!open;
- all('.cw-sleeve',shelf).forEach(function(b){b.disabled=!open;});
- if(!open&&viewer.open)viewer.close();
- if(open&&!wasOpen)renderFeatured();
- if(openBtn){
-  openBtn.setAttribute('aria-expanded',String(open));
-  openBtn.textContent=open?'Close wardrobe':'Open wardrobe';
+ var title=$('#cwViewerTitle'),issuer=$('#cwViewerIssuer'),preview=$('#cwViewerPreview'),original=$('#cwOriginal'),count=$('#cwViewerCount');
+ var prev=$('#cwPrevious'),next=$('#cwNext'),close=$('#cwClose'),index=0,last=null,token=0;
+ var frames=all('.credential-frame',wall);
+ function show(i){index=(i+certificates.length)%certificates.length;var c=certificates[index],current=++token;
+  title.textContent=c.title;issuer.textContent=c.issuer+' · '+c.date;count.textContent=numbered(index+1,certificates.length);original.href=c.path;original.setAttribute('aria-label','Open original '+c.title);
+  var image=doc.createElement('img');image.className='cw-certificate-full';image.alt=c.title+' — original certificate';image.decoding='async';image.src='certificates/previews/'+c.path.split('/').pop().replace(/\.(pdf|png)$/i,'.webp');
+  image.onerror=function(){if(current!==token||!viewer.open)return;var a=doc.createElement('a');a.href=c.path;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Open original certificate';preview.replaceChildren(a);};
+  preview.replaceChildren(image);if(!viewer.open){viewer.showModal();close.focus();}
  }
-}
-var manualDoorChoice=false;
-openBtn?.addEventListener('click',function(){
- manualDoorChoice=true;
- showDoors(!wardrobe.classList.contains('cw-is-open'));
-});
-if('IntersectionObserver' in window){
- var obs=new IntersectionObserver(function(entries){
-  if(entries.some(function(e){return e.isIntersecting;})){
-   if(!manualDoorChoice)showDoors(true);
-   obs.disconnect();
-  }
- },{threshold:.15});
- obs.observe(wardrobe);
-}else showDoors(true);
-certificates.forEach(function(c,i){
- var button=doc.createElement('button');button.type='button';button.className='cw-sleeve';
- button.style.setProperty('--cw-tilt',((i%5)-2)*1.2+'deg');
- button.setAttribute('aria-label','Pick certificate: '+c.title+' by '+c.issuer);
- button.setAttribute('data-cert-index',i);
- var card=doc.createElement('span');card.className='cw-paper';
- var image=doc.createElement('img');
- image.className='cw-cert-image';image.src=previewPath(c);
- image.alt=c.title+' — actual certificate preview';image.loading='lazy';image.decoding='async';
- card.appendChild(image);
- var foot=doc.createElement('span');foot.className='cw-sleeve-title';foot.textContent=c.short;
- button.append(card,foot);
- button.disabled=true;
- button.setAttribute('aria-pressed','false');
- button.addEventListener('click',function(){if(!isOpen())return;lastButton=button;selectCertificate(i);});
- shelf.appendChild(button);
-});
-/* Images are pre-rendered from the original PDF's first page and served
-   directly from GitHub/Vercel; no CDN script or PDF worker on the critical path. */
-/* Certificate controls never work while the cabinet is closed.
-   The selected original certificate is shown large inside the wardrobe. */
-function isOpen(){return wardrobe.classList.contains('cw-is-open');}
-function renderFeatured(){
- var c=certificates[index];
- featureImg.src=previewPath(c);
- featureImg.alt='Full certificate preview: '+c.title+' by '+c.issuer;
- featureTitle.textContent=c.title;
- featureIssuer.textContent=c.issuer+' · '+numbered(index+1,certificates.length);
- featureBtn.setAttribute('aria-label','Open full-size certificate: '+c.title);
- var story=credentialStories[index];
- var storyNumber=$('#cwStoryNumber'),storyDate=$('#cwStoryDate'),
- storyTakeaway=$('#cwStoryTakeaway'),storyValue=$('#cwStoryValue'),storyCounter=$('#cwStoryCounter');
- if(storyNumber)storyNumber.textContent='CREDENTIAL '+numbered(index+1,certificates.length);
- if(storyDate)storyDate.textContent=c.date.toUpperCase();
- if(storyTakeaway)storyTakeaway.textContent=story[0];
- if(storyValue)storyValue.textContent=story[1];
- if(storyCounter)storyCounter.textContent=numbered(index+1,certificates.length);
- all('.cw-sleeve',shelf).forEach(function(b,i){b.setAttribute('aria-pressed',String(i===index));});
-}
-function selectCertificate(i){
- if(!isOpen())return;
- index=(i+certificates.length)%certificates.length;
- renderFeatured();
- var picked=$('.cw-sleeve[data-cert-index="'+index+'"]',shelf);
- if(picked)picked.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
-}
-featureBtn.addEventListener('click',function(){if(isOpen()){lastButton=featureBtn;openCertificate(index);}});
-shelfPrev.addEventListener('click',function(){selectCertificate(index-1);});
-shelfNext.addEventListener('click',function(){selectCertificate(index+1);});
-wardrobe.addEventListener('keydown',function(e){
- if(!isOpen()||viewer.open||e.altKey||e.ctrlKey||e.metaKey)return;
- if(e.target===openBtn)return;
- if(e.key==='ArrowRight'){e.preventDefault();selectCertificate(index+1);}
- if(e.key==='ArrowLeft'){e.preventDefault();selectCertificate(index-1);}
-});
-renderFeatured();
-showDoors(false);
-function imageFallback(c,token){
- if(token!==activeToken||!viewer.open)return;
- if(c.type==='pdf'){
-  var frame=doc.createElement('iframe');frame.title=c.title;
-  frame.src=c.path+'#toolbar=0&navpanes=0';preview.replaceChildren(frame);
- }else{
-  var message=doc.createElement('span');message.className='cw-loading';
-  message.textContent='Preview unavailable. Open the original certificate instead.';
-  preview.replaceChildren(message);
- }
-}
-function openCertificate(i){
- if(!isOpen())return;
- index=(i+certificates.length)%certificates.length;
- renderFeatured();
- var c=certificates[index],token=++activeToken;
- if(title)title.textContent=c.title;if(issuer)issuer.textContent=c.issuer+' · '+c.date;
- if(count)count.textContent=numbered(index+1,certificates.length);
- if(original){original.href=c.path;original.setAttribute('aria-label','Open original '+c.title+' in a new tab');}
- var image=doc.createElement('img');
- image.className='cw-certificate-full';image.src=previewPath(c);
- image.alt=c.title+' original certificate page';image.decoding='async';image.loading='eager';
- image.onerror=function(){imageFallback(c,token);};
- preview.replaceChildren(image);
- if(!viewer.open)viewer.showModal();
-}
-function navigate(d){openCertificate(index+d);}
-prev?.addEventListener('click',function(){navigate(-1);});
-next?.addEventListener('click',function(){navigate(1);});
-close?.addEventListener('click',function(){viewer.close();});
-viewer.addEventListener('close',function(){activeToken++;if(lastButton)lastButton.focus({preventScroll:true});});
-viewer.addEventListener('keydown',function(e){
- if(e.key==='ArrowRight'){e.preventDefault();navigate(1);}
- if(e.key==='ArrowLeft'){e.preventDefault();navigate(-1);}
-});
-viewer.addEventListener('click',function(e){if(e.target===viewer)viewer.close();});
+ frames.forEach(function(a){a.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();last=a;show(Number(a.dataset.certIndex));});});
+ prev.addEventListener('click',function(){show(index-1);});next.addEventListener('click',function(){show(index+1);});close.addEventListener('click',function(){viewer.close();});
+ viewer.addEventListener('keydown',function(e){if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight'){e.preventDefault();show(index+1);}if(e.key==='ArrowLeft'){e.preventDefault();show(index-1);}});
+ viewer.addEventListener('click',function(e){if(e.target===viewer)viewer.close();});
+ viewer.addEventListener('close',function(){token++;if(last)last.focus({preventScroll:true});});
 })();
 })();

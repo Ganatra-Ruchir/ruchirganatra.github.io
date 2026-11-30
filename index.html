@@ -1307,7 +1307,7 @@ html:not([data-theme="dark"]) .work-nav button.on{ opacity:1; }
 </style>
 <link rel="stylesheet" href="portfolio-experiences.css?v=brown-restored-20261124">
 <link rel="stylesheet" href="portfolio-archive-v4.css?v=brown-restored-20261124">
-<link rel="stylesheet" href="portfolio-library.css?v=20261130-pageflip">
+<link rel="stylesheet" href="portfolio-library.css?v=20261130-gallerywall">
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
@@ -1569,52 +1569,18 @@ html:not([data-theme="dark"]) .work-nav button.on{ opacity:1; }
     </div>
 
     <div class="archive-gallery archive-v4" data-rv="up">
-      <section id="certificateWardrobe" class="credential-gallery" aria-labelledby="credentialsTitle">
-        <div class="archive-v4-heading">
-          <div>
-            <span class="label">01 / Credentials</span>
-            <h3 class="archive-v4-title" id="credentialsTitle">The credential collection</h3>
-            <p class="archive-v4-sub">Verified certificates and the skills behind them.</p>
-          </div>
-          <button class="cw-open-control" id="cabinetToggle" type="button" aria-expanded="false" aria-controls="cwCabinetContent">Open wardrobe</button>
-        </div>
-        <div class="cw-cabinet">
-          <div class="cw-cabinet-top"><span>THE CREDENTIAL COLLECTION</span><span>VOL. 01 — 10 DOCUMENTS</span></div>
-          <div class="cw-cabinet-content" id="cwCabinetContent" inert>
-            <button class="cw-feature" id="cwFeaturedOpen" type="button" aria-label="View selected certificate at full size" disabled>
-              <img id="cwFeaturedImage" src="certificates/previews/google-analytics.webp" alt="Google Analytics certificate" decoding="async" fetchpriority="high">
-              <span class="cw-feature-action">Inspect original ↗</span>
-            </button>
-            <div class="cw-credential-story">
-              <div class="cw-credential-story-top">
-                <span class="cw-story-eyebrow" id="cwStoryNumber">CREDENTIAL 01 / 10</span>
-                <span class="cw-story-issued" id="cwStoryDate">SEP 2026</span>
-              </div>
-              <h4 class="cw-story-heading" id="cwFeaturedTitle">Google Analytics Certification</h4>
-              <p class="cw-story-provider" id="cwFeaturedIssuer">Google</p>
-              <div class="cw-story-divider"></div>
-              <p class="cw-story-label">What it represents</p>
-              <h5 class="cw-story-takeaway" id="cwStoryTakeaway">Measurement that leads somewhere.</h5>
-              <p class="cw-story-value" id="cwStoryValue">The value is in understanding what people actually do, then turning that insight into a better decision.</p>
-              <div class="cw-credential-bottom">
-                <div class="cw-feature-meta">
-                  <button type="button" class="cw-navigate" id="cwShelfPrev" aria-label="Previous certificate" disabled>←</button>
-                  <span id="cwStoryCounter" class="cw-story-counter">01 / 10</span>
-                  <button type="button" class="cw-navigate" id="cwShelfNext" aria-label="Next certificate" disabled>→</button>
-                </div>
-                <div class="cw-shelves" id="certificateShelf" role="group" aria-label="Choose one of ten certificates"></div>
-                <p class="cw-story-hint">Choose a document · Click the large certificate to inspect it</p>
-              </div>
-            </div>
-          </div>
-          <div class="cw-doors" aria-hidden="true"><div class="cw-door"></div><div class="cw-door"></div></div>
-        </div>
-        <noscript>
-          <p class="body-sm">View the original credentials: <a href="certificates/google-analytics.pdf">Google Analytics</a>,
-          <a href="certificates/ibm-ai.pdf">IBM AI</a>,
-          <a href="certificates/cisco-data-science.pdf">Cisco Data Science</a>, and
-          <a href="certificates/kaggle-visualization.png">Kaggle Data Visualization</a>.</p>
-        </noscript>
+      <section id="certificateWardrobe" class="credential-gallery credential-wall-section" aria-labelledby="credentialsTitle">
+        <div class="archive-v4-heading"><div><span class="label">01 / Credentials</span><h3 class="archive-v4-title" id="credentialsTitle">The credential collection</h3><p class="archive-v4-sub">Select a framed certificate to inspect the original.</p></div><span class="credential-wall-count">10 CREDENTIALS</span></div>
+        <div class="credential-wall"><div class="credential-cornice" aria-hidden="true"></div><div class="credential-lights" aria-hidden="true"><i></i><i></i></div><div class="credential-frames"><a class="credential-frame frame-0" data-cert-index="0" href="certificates/google-analytics.pdf" target="_blank" rel="noopener noreferrer" aria-label="Inspect Google Analytics Certification by Google"><span class="credential-hanger" aria-hidden="true"></span><span class="credential-moulding"><span class="credential-mat"><img src="certificates/previews/google-analytics.webp" alt="Google Analytics Certification — original certificate" loading="lazy" decoding="async"></span></span><span class="credential-caption">Google Analytics</span></a>
+<a class="credential-frame frame-1" data-cert-index="1" href="certificates/google-ads.pdf" target="_blank" rel="noopener noreferrer" aria-label="Inspect Google Ads Measurement by Google"><span class="credential-hanger" aria-hidden="true"></span><span class="credential-moulding"><span class="credential-mat"><img src="certificates/previews/google-ads.webp" alt="Google Ads Measurement — original certificate" loading="lazy" decoding="async"></span></span><span class="credential-caption">Ads Measurement</span></a>
+<a class="credential-frame frame-2" data-cert-index="2" href="certificates/ibm-ai.pdf" target="_blank" rel="noopener noreferrer" aria-label="Inspect Getting Started with Artificial Intelligence by IBM SkillsBuild"><span class="credential-hanger" aria-hidden="true"></span><span class="credential-moulding"><span class="credential-mat"><img src="certificates/previews/ibm-ai.webp" alt="Getting Started with Artificial Intelligence — original certificate" loading="lazy" decoding="async"></span></span><span class="credential-caption">Getting Started with AI</span></a>
+<a class="credential-frame frame-0" data-cert-index="3" href="certificates/ibm-cloud.pdf" target="_blank" rel="noopener noreferrer" aria-label="Inspect Cloud Computing Fundamentals by IBM SkillsBuild"><span class="credential-hanger" aria-hidden="true"></span><span class="credential-moulding"><span class="credential-mat"><img src="certificates/previews/ibm-cloud.webp" alt="Cloud Computing Fundamentals — original certificate" loading="lazy" decoding="async"></span></span><span class="credential-caption">Cloud Computing</span></a>
+<a class="credential-frame frame-1" data-cert-index="4" href="certificates/generative-ai.pdf" target="_blank" rel="noopener noreferrer" aria-label="Inspect Generative AI Essentials: Using LLMs with Data by IBM SkillsBuild"><span class="credential-hanger" aria-hidden="true"></span><span class="credential-moulding"><span class="credential-mat"><img src="certificates/previews/generative-ai.webp" alt="Generative AI Essentials: Using LLMs with Data — original certificate" loading="lazy" decoding="async"></span></span><span class="credential-caption">Generative AI Essentials</span></a>
+<a class="credential-frame frame-2" data-cert-index="5" href="certificates/cisco-data-science.pdf" target="_blank" rel="noopener noreferrer" aria-label="Inspect Data Science Essentials with Python by Cisco Networking Academy"><span class="credential-hanger" aria-hidden="true"></span><span class="credential-moulding"><span class="credential-mat"><img src="certificates/previews/cisco-data-science.webp" alt="Data Science Essentials with Python — original certificate" loading="lazy" decoding="async"></span></span><span class="credential-caption">Data Science &amp; Python</span></a>
+<a class="credential-frame frame-0" data-cert-index="6" href="certificates/kaggle-visualization.png" target="_blank" rel="noopener noreferrer" aria-label="Inspect Data Visualization by Kaggle"><span class="credential-hanger" aria-hidden="true"></span><span class="credential-moulding"><span class="credential-mat"><img src="certificates/previews/kaggle-visualization.webp" alt="Data Visualization — original certificate" loading="lazy" decoding="async"></span></span><span class="credential-caption">Data Visualization</span></a>
+<a class="credential-frame frame-1" data-cert-index="7" href="certificates/kaggle-python.pdf" target="_blank" rel="noopener noreferrer" aria-label="Inspect Python by Kaggle"><span class="credential-hanger" aria-hidden="true"></span><span class="credential-moulding"><span class="credential-mat"><img src="certificates/previews/kaggle-python.webp" alt="Python — original certificate" loading="lazy" decoding="async"></span></span><span class="credential-caption">Python</span></a>
+<a class="credential-frame frame-2" data-cert-index="8" href="certificates/be10x-ai.pdf" target="_blank" rel="noopener noreferrer" aria-label="Inspect AI Tools and ChatGPT Workshop by be10X"><span class="credential-hanger" aria-hidden="true"></span><span class="credential-moulding"><span class="credential-mat"><img src="certificates/previews/be10x-ai.webp" alt="AI Tools and ChatGPT Workshop — original certificate" loading="lazy" decoding="async"></span></span><span class="credential-caption">AI Tools &amp; ChatGPT</span></a>
+<a class="credential-frame frame-0" data-cert-index="9" href="certificates/ibm-genai-badge.pdf" target="_blank" rel="noopener noreferrer" aria-label="Inspect Generative AI Essentials Badge by IBM SkillsBuild"><span class="credential-hanger" aria-hidden="true"></span><span class="credential-moulding"><span class="credential-mat"><img src="certificates/previews/ibm-genai-badge.webp" alt="Generative AI Essentials Badge — original certificate" loading="lazy" decoding="async"></span></span><span class="credential-caption">Generative AI Badge</span></a></div><div class="credential-baseboard" aria-hidden="true"></div></div>
       </section>
       <section id="writing" class="dvd-library" aria-labelledby="dvdLibraryTitle">
         <div class="archive-v4-heading">
@@ -3141,6 +3107,6 @@ setTimeout(function(){
 
 })();
 </script>
-<script src="portfolio-experiences.js?v=20261130-pageflip" defer></script>
+<script src="portfolio-experiences.js?v=20261130-gallerywall" defer></script>
 </body>
 </html>
