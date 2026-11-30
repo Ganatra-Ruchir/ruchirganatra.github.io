@@ -279,3 +279,20 @@ html.sakura-cursor-enabled #articleReader[open] button:disabled,#articleReader[o
 @media(max-width:850px){#certificateWardrobe .credential-frames{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 16px}#certificateWardrobe .credential-frame:nth-child(n){max-width:190px;transform:none}}
 @media(max-width:520px){#certificateWardrobe .credential-frames{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px;padding:18px 2px 4px}#certificateWardrobe .credential-frame:nth-child(n){max-width:170px}#certificateWardrobe .credential-moulding{padding:5px}#certificateWardrobe .credential-mat{padding:3px}#certificateWardrobe .credential-caption{font-size:9px}}
 @media(prefers-reduced-motion:reduce){#certificateWardrobe .credential-frame:nth-child(n),#certificateWardrobe .credential-frame:hover,#certificateWardrobe .credential-frame:focus-visible{transform:none;transition:none}}
+
+/* Open library: match the compact credential gallery on the original page background. */
+.archive-v4 #writing .dvd-cabinet,.archive-v4 #writing .dvd-bookcase,.archive-v4 #writing .dvd-filled-bay,.archive-v4 #writing .dvd-rack{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;margin:0!important;overflow:visible!important;height:auto!important;min-height:0!important;max-height:none!important}
+.archive-v4 #writing .dvd-cabinet::before,.archive-v4 #writing .dvd-cabinet::after,.archive-v4 #writing .dvd-bookcase::before,.archive-v4 #writing .dvd-bookcase::after,.archive-v4 #writing .dvd-rack::before,.archive-v4 #writing .dvd-rack::after{display:none!important}
+.archive-v4 #writing .dvd-rack{gap:24px!important}
+.archive-v4 #writing .gl-shelf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:end;gap:clamp(12px,1.6vw,23px);padding:10px 4px 14px;min-width:0;background:none;border:0;box-shadow:none;position:relative}
+.archive-v4 #writing .gl-shelf::after{content:"";position:absolute;bottom:8px;left:1%;right:1%;height:3px;background:linear-gradient(180deg,#ac8055,#745033);border-radius:1px;box-shadow:0 3px 5px #4c321c25;pointer-events:none}
+.archive-v4 #writing .dvd-bookcase .gl-volume:nth-child(n){box-sizing:border-box;width:82%!important;max-width:154px!important;min-width:0!important;height:auto!important;aspect-ratio:0.72;justify-self:center;margin:0!important;padding:0!important;z-index:1}
+.archive-v4 #writing .dvd-bookcase .gl-volume .dvd-case-title{font-size:clamp(11px,1.05vw,17px);line-height:1.15;max-width:100%;margin-top:17%}
+.archive-v4 #writing .dvd-bookcase .gl-volume .dvd-case-edge{padding:7% 8% 7%}
+.archive-v4 #writing .gl-volume .dvd-case-serial{font-size:9px}
+.archive-v4 #writing .gl-volume .dvd-case-category{font-size:7px}
+.archive-v4 #writing .gl-volume::after{width:8px;right:-8px}
+.archive-v4 #writing .gl-volume::before{width:7px;left:-4px}
+.archive-v4 #writing .gl-volume:hover,.archive-v4 #writing .gl-volume:focus-visible{z-index:3}
+@media(max-width:850px){.archive-v4 #writing .gl-shelf{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 16px;padding:8px 4px 14px}.archive-v4 #writing .dvd-bookcase .gl-volume:nth-child(n){max-width:145px!important}.archive-v4 #writing .dvd-bookcase .gl-volume .dvd-case-title{font-size:clamp(12px,1.9vw,16px)}.archive-v4 #writing .gl-shelf::after{display:none}}
+@media(max-width:520px){.archive-v4 #writing .gl-shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px;padding:6px 2px 10px}.archive-v4 #writing .dvd-rack{gap:20px!important}.archive-v4 #writing .dvd-bookcase .gl-volume:nth-child(n){max-width:130px!important;width:80%!important}.archive-v4 #writing .dvd-bookcase .gl-volume .dvd-case-title{font-size:clamp(11px,3.1vw,14px)}}
