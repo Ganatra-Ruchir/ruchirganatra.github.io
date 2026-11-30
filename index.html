@@ -1307,7 +1307,7 @@ html:not([data-theme="dark"]) .work-nav button.on{ opacity:1; }
 </style>
 <link rel="stylesheet" href="portfolio-experiences.css?v=brown-restored-20261124">
 <link rel="stylesheet" href="portfolio-archive-v4.css?v=brown-restored-20261124">
-<link rel="stylesheet" href="portfolio-library.css?v=20261130-antique">
+<link rel="stylesheet" href="portfolio-library.css?v=20261130-pageflip">
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
@@ -2927,6 +2927,7 @@ var Previews = (function(){
     if(e.pointerType && e.pointerType !== 'mouse'){ disable(); return; }
     if(!allowed()){disable();return;}
     var target = e.target && e.target.nodeType === 1 ? e.target : null;
+    if(target && target.closest('dialog[open]')){ hide(); return; }
     if(target && target.closest('input,textarea,select,[contenteditable],[role="textbox"]')){
       hide(); return; /* retain the familiar text caret and selection cursor */
     }
@@ -3140,6 +3141,6 @@ setTimeout(function(){
 
 })();
 </script>
-<script src="portfolio-experiences.js?v=20261130-antique" defer></script>
+<script src="portfolio-experiences.js?v=20261130-pageflip" defer></script>
 </body>
 </html>
