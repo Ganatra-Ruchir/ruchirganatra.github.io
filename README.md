@@ -4,9 +4,9 @@
 
 Data analysis, Python automation and web projects by Ruchir Ganatra, Ahmedabad, India.
 
-- [Live portfolio](https://ruchirganatra-github-io.vercel.app/)
+- [Ruchir Ganatra — official portfolio](https://ruchirganatra-github-io.vercel.app/)
 - [GitHub](https://github.com/Ganatra-Ruchir)
-- [LinkedIn](https://www.linkedin.com/in/ganatra-ruchir-61a2a2358/)
+- [LinkedIn](https://www.linkedin.com/in/ruchir-ganatra-61a2a2358/)
 
 ## Featured projects
 
