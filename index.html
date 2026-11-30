@@ -1307,7 +1307,7 @@ html:not([data-theme="dark"]) .work-nav button.on{ opacity:1; }
 </style>
 <link rel="stylesheet" href="portfolio-experiences.css?v=brown-restored-20261124">
 <link rel="stylesheet" href="portfolio-archive-v4.css?v=brown-restored-20261124">
-<link rel="stylesheet" href="portfolio-library.css?v=20261124-wood">
+<link rel="stylesheet" href="portfolio-library.css?v=20261130-antique">
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
@@ -1620,19 +1620,19 @@ html:not([data-theme="dark"]) .work-nav button.on{ opacity:1; }
         <div class="archive-v4-heading">
           <div>
             <span class="label">02 / Published writing</span>
-            <h3 class="archive-v4-title" id="dvdLibraryTitle">The reading room</h3>
-            <p class="archive-v4-sub">A collection of published ideas on data, technology and the world around us. Pick a book to explore its story.</p>
+            <h3 class="archive-v4-title" id="dvdLibraryTitle">The Ganatra Library</h3>
+            <p class="archive-v4-sub">Explore my published articles in an antique library. Choose a book to open and turn its pages.</p>
           </div>
-          <span class="dvd-edition">THE PERSONAL LIBRARY · VOL. 01</span>
+          <span class="dvd-edition">THE GANATRA LIBRARY · VOL. 01</span>
         </div>
         <div class="dvd-cabinet">
-          <div class="dvd-cabinet-top"><span>RG / THE PERSONAL LIBRARY</span><span id="dvdArticleCount">12 PUBLISHED ARTICLES</span></div>
+          <div class="dvd-cabinet-top"><span>THE GANATRA LIBRARY</span><span id="dvdArticleCount">12 PUBLISHED ARTICLES</span></div>
           <div class="dvd-bookcase">
             <div class="dvd-filled-bay">
               <div class="dvd-rack" id="dvdRack" role="group" aria-label="Published Medium articles. Select a book to read its story."></div>
             </div>
           </div>
-          <div class="dvd-shelf-plinth"><span id="dvdShelfStatus">12 STORIES · PICK A BOOK</span><span>A COLLECTION IN PROGRESS</span></div>
+          <div class="dvd-shelf-plinth"><span id="dvdShelfStatus">12 STORIES · PICK A BOOK</span><span>SELECT A VOLUME</span></div>
         </div>
         <div class="writing-list ab-source" id="writingList">
           <a class="wrow" data-peek="A document tool that keeps your data yours" data-image="" data-image-alt="I built a document Q&amp;A tool that never talks to a server article banner" data-description="A document question-and-answer tool that runs in the browser without sending files to a backend. The article explains retrieval, role-aware filtering, on-device models, and why reliable answers matter more than fluent guesses." data-hook="A document tool that keeps your data yours" href="https://ruchirganatra.medium.com/i-built-a-document-q-a-tool-that-never-talks-to-a-server-3c3c07941334" target="_blank" rel="noopener noreferrer">
@@ -1679,33 +1679,12 @@ html:not([data-theme="dark"]) .work-nav button.on{ opacity:1; }
   </div>
 </section>
 
-<dialog id="articleReader" class="article-reader" aria-labelledby="articleReaderTitle">
-  <div class="article-reader-toolbar">
-    <span class="article-reader-edition">RG / WRITING ARCHIVE <span id="articleReaderNumber">01 / 12</span></span>
-    <button id="articleReaderClose" class="article-reader-close" type="button" aria-label="Return article to shelf">×</button>
-  </div>
-  <div class="article-reader-stage">
-    <div class="article-reader-cover">
-      <img id="articleReaderImage" alt="" decoding="async">
-      <div class="article-reader-artfallback" id="articleArtFallback" hidden>THE WRITING ARCHIVE</div>
-      <span id="articleReaderCategory" class="article-reader-category">Data analysis</span>
-    </div>
-    <div class="article-reader-content">
-      <p id="articleReaderDate" class="article-reader-date">AUG 2026</p>
-      <h2 id="articleReaderTitle">Article title</h2>
-      <h3 id="articleReaderHook" class="article-reader-hook"></h3>
-      <div class="article-reader-rule"></div>
-      <p id="articleReaderLead" class="article-reader-lead"></p>
-      <p id="articleReaderDescription" class="article-reader-description"></p>
-      <p class="article-reader-note">This is the reading preview. The complete published article is available at the original source.</p>
-      <a id="articleReaderLink" class="article-reader-link" href="https://ruchirganatra.medium.com" target="_blank" rel="noopener noreferrer">Read complete article ↗</a>
-    </div>
-  </div>
-  <div class="article-reader-foot">
-    <button id="articleReaderPrev" type="button" aria-label="Previous article">← Previous</button>
-    <span id="articleReaderCount">01 / 12</span>
-    <button id="articleReaderNext" type="button" aria-label="Next article">Next →</button>
-  </div>
+<dialog id="articleReader" class="article-reader ganatra-reader" aria-labelledby="articleReaderTitle">
+  <div class="article-reader-toolbar"><span class="article-reader-edition">THE GANATRA LIBRARY · <span id="articleReaderNumber"></span></span><button id="articleReaderClose" class="article-reader-close" type="button" aria-label="Close book">×</button></div>
+  <div class="gl-reader-heading"><h2 id="articleReaderTitle"></h2><span id="articleReaderDate"></span></div>
+  <div class="article-reader-foot"><button id="articleReaderPrev" type="button" aria-label="Previous page">← Previous page</button><span id="articleReaderCount" role="status" aria-live="polite"></span><button id="articleReaderNext" type="button" aria-label="Next page">Next page →</button></div>
+  <div class="gl-spread" id="glSpread"><article class="gl-leaf" id="glLeft"></article><article class="gl-leaf" id="glRight"></article></div>
+  <div class="gl-reader-source"><a id="articleReaderLink" href="https://ruchirganatra.medium.com" target="_blank" rel="noopener noreferrer">Read original article ↗</a><span>Text edition · original figures and media may be omitted.</span></div>
 </dialog>
 
 <dialog id="certificateViewer" aria-labelledby="cwViewerTitle">
@@ -1946,26 +1925,11 @@ html:not([data-theme="dark"]) .work-nav button.on{ opacity:1; }
           <span class="mr-desc">Detects suspicious file changes early using ransomware decoys.</span>
           <span class="mr-go"><a href="https://github.com/Ganatra-Ruchir/ransomware-canary-detector" target="_blank" rel="noopener">Code ↗</a></span>
         </div>
+        
+        
+        
         <div class="mini-row" data-rv="up">
           <span class="mr-i">/08</span>
-          <span class="mr-t">Sashakt Salon Impact Dashboard</span>
-          <span class="mr-desc">Tracks salon beneficiary income and programme performance.</span>
-          <span class="mr-go"><a href="https://sashakt-salon-dashboard.antideploy.com/" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/Ganatra-Ruchir/Sashakt-Salon-Dashboard-" target="_blank" rel="noopener">Code</a></span>
-        </div>
-        <div class="mini-row" data-rv="up">
-          <span class="mr-i">/09</span>
-          <span class="mr-t">Sashakt Daily Activity Log</span>
-          <span class="mr-desc">Makes daily field reporting structured and easy to review.</span>
-          <span class="mr-go"><a href="https://beognis.vercel.app/" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/Ganatra-Ruchir/beognis" target="_blank" rel="noopener">Code</a></span>
-        </div>
-        <div class="mini-row" data-rv="up">
-          <span class="mr-i">/10</span>
-          <span class="mr-t">Salon Beneficiary Income Tracker</span>
-          <span class="mr-desc">Captures beneficiary income through a simple field-entry tool.</span>
-          <span class="mr-go"><a href="https://diva-salon-beneficiary-income-track.vercel.app/" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/Ganatra-Ruchir/Diva-Salon---Beneficiary-Income-Tracker-Narol-form-" target="_blank" rel="noopener">Code</a></span>
-        </div>
-        <div class="mini-row" data-rv="up">
-          <span class="mr-i">/11</span>
           <span class="mr-t">Live from GitHub</span>
           <span class="mr-desc" id="liveRepoNote">Fetching most recently pushed repositories…</span>
           <span class="mr-go"><a href="https://github.com/Ganatra-Ruchir" target="_blank" rel="noopener">Profile ↗</a></span>
@@ -2801,11 +2765,12 @@ var Previews = (function(){
     .then(function(r){ if(!r.ok) throw 0; return r.json(); })
     .then(function(repos){
       if(!Array.isArray(repos)) throw 0;
-      var pub = repos.filter(function(r){ return !r.fork && !r.private; });
+      var approved = new Set(['docusense-ai','skyrecon','india-education-gap-analysis','backstop-1.0.0-','pdfy','delhi-aqi-analysis-2021-2024','global-gdp-dashboard','covid-19-analysis-using-kaggle-data','netguard','cryptoflow-notify','securevault','ransomware-canary-detector']);
+      var pub = repos.filter(function(r){ return !r.fork && !r.private && approved.has(String(r.name).toLowerCase()); });
       var stars = pub.reduce(function(s,r){ return s + (r.stargazers_count||0); }, 0);
       var recent = pub.slice().sort(function(a,b){ return new Date(b.pushed_at) - new Date(a.pushed_at); }).slice(0,3)
         .map(function(r){ return r.name; }).join(' · ');
-      if(note) note.textContent = pub.length + ' public repos · ' + stars + ' stars · latest: ' + recent;
+      if(note) note.textContent = pub.length + ' featured public repos · ' + stars + ' stars · latest: ' + recent;
     })
     .catch(function(){
       if(note) note.textContent = 'Browse every repository on the GitHub profile — live sync is rate-limited right now.';
@@ -3175,6 +3140,6 @@ setTimeout(function(){
 
 })();
 </script>
-<script src="portfolio-experiences.js?v=20261124-wood" defer></script>
+<script src="portfolio-experiences.js?v=20261130-antique" defer></script>
 </body>
 </html>

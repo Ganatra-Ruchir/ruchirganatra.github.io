@@ -158,3 +158,47 @@ html[data-theme="dark"] .archive-v4 .dvd-library{
 @media(prefers-reduced-motion:reduce){
  .archive-v4 .dvd-library .dvd-bookcase .dvd-case{transition:none!important;transform:none!important}
 }
+
+/* Antique library: full-width wooden shelves, bound volumes, and paginated reader. */
+#writing{min-width:0;max-width:100%}
+.archive-v4 #writing .dvd-cabinet{box-sizing:border-box;width:100%;max-width:100%;padding:clamp(12px,2vw,24px);overflow:hidden;background:linear-gradient(135deg,#ead7b7,#d0ad80);border:1px solid #b08b57;border-radius:10px;box-shadow:0 14px 32px #593a2226}
+.archive-v4 #writing .dvd-cabinet-top{color:#664622;font-size:10px;letter-spacing:.13em;text-shadow:none;justify-content:space-between;padding:8px 6px 14px;gap:6px;flex-wrap:wrap}
+.archive-v4 #writing .dvd-bookcase{display:block;width:100%;max-width:100%;height:auto!important;min-height:0;border:6px solid #a17b4e;background:#d7ba90;box-shadow:inset 0 4px 14px #60452342;margin:0;border-radius:3px;overflow:hidden}
+.archive-v4 #writing .dvd-filled-bay{border:0;box-shadow:none;background:none;height:auto;overflow:visible;min-width:0}
+.archive-v4 #writing .dvd-filled-bay::before,.archive-v4 #writing .dvd-filled-bay::after,.archive-v4 #writing .dvd-empty-bay{display:none}
+.archive-v4 #writing .dvd-rack{display:flex!important;flex-direction:column;gap:0!important;width:100%;height:auto!important;min-height:0!important;max-height:none;padding:0;margin:0;border:0;overflow:visible;box-shadow:none;background:none}
+.gl-shelf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:end;gap:clamp(12px,2vw,28px);padding:28px clamp(12px,2vw,27px) 11px;perspective:1100px;min-width:0;background:radial-gradient(ellipse at 50% 0%,#fff0d27d,transparent 70%),repeating-linear-gradient(90deg,#d9c09c 0,#e3cda9 118px,#be9b71 120px,#d9c09c 122px);border-bottom:18px solid #a27a4b;box-shadow:inset 0 10px 19px #70512a31,0 3px 0 #795b38}
+.archive-v4 #writing .dvd-bookcase .gl-volume{position:relative;display:block!important;flex:none!important;width:100%!important;max-width:none!important;min-width:0;height:clamp(156px,18vw,260px);min-height:0;margin:0!important;padding:0!important;overflow:visible;transform:perspective(850px) rotateY(-7deg);transform-origin:bottom center;transform-style:preserve-3d;border:1px solid #715438;border-radius:4px 3px 3px 4px;background:#26352b var(--gl-cover) center/100% 100% no-repeat;box-shadow:3px 6px 10px #3b271c66;transition:transform .3s,box-shadow .3s,filter .3s}
+.archive-v4 #writing .gl-volume:nth-child(2n){height:clamp(150px,17.5vw,250px)}
+.archive-v4 #writing .gl-volume:nth-child(3n){height:clamp(145px,16.7vw,240px)}
+.archive-v4 #writing .gl-volume::before{content:"";position:absolute;inset:auto;left:-5px;top:-1px;bottom:-1px;width:9px;height:auto;border:1px solid #987747;border-radius:4px 0 0 4px;background:repeating-linear-gradient(0deg,transparent 0 35px,#b8955b 36px,#6a5030 39px,transparent 42px),linear-gradient(90deg,#1e2319,#524a31,#282f23);box-shadow:2px 0 4px #0007;z-index:2;pointer-events:none}
+.archive-v4 #writing .gl-volume::after{content:"";position:absolute;inset:auto;right:-10px;top:4px;bottom:4px;width:10px;height:auto;transform:skewY(-8deg);transform-origin:left center;background:repeating-linear-gradient(0deg,#bda47c 0 1px,#e6d4af 1px 2px,#c6b28c 2px 3px);border:1px solid #95794d;box-shadow:3px 4px 6px #35251544;pointer-events:none;mix-blend-mode:normal}
+.archive-v4 #writing .gl-volume:hover,.archive-v4 #writing .gl-volume:focus-visible{transform:translateY(-10px) rotateY(-15deg);filter:brightness(1.12);box-shadow:7px 11px 16px #3a251d66;z-index:3}
+.archive-v4 #writing .dvd-bookcase .gl-volume .dvd-case-edge{display:grid;grid-template-rows:17% 58% 25%;align-items:center;justify-items:center;width:100%;height:100%;padding:7% 9% 8%;gap:0;background:none;border:0;color:#e9c78c;overflow:hidden}
+.archive-v4 #writing .gl-volume .dvd-case-serial{font:10px/1.2 Georgia,serif;color:#e4c68c;letter-spacing:.14em;align-self:start;text-shadow:0 1px #21180e}
+.archive-v4 #writing .dvd-bookcase .gl-volume .dvd-case-title{writing-mode:horizontal-tb;transform:none;white-space:normal;overflow-wrap:anywhere;text-align:center;font:500 clamp(13px,1.5vw,23px)/1.18 Georgia,serif;color:#f0d5a1;max-height:none;max-width:100%;margin-top:20%;text-shadow:0 1px 2px #110e09}
+.archive-v4 #writing .gl-volume .dvd-case-category{font:8px/1.2 Georgia,serif;color:#d9b77c;letter-spacing:.1em;text-align:center;max-height:none;align-self:end;margin-bottom:10%;text-shadow:0 1px #21180e}
+.archive-v4 #writing .dvd-shelf-plinth{color:#674727;background:none;border:0;box-shadow:none;text-shadow:none;margin:0;padding:12px 6px 0;font:9px/1.5 var(--mono);gap:5px;flex-wrap:wrap}
+.archive-v4 #writing .dvd-shelf-plinth span{color:#674727}
+.ganatra-reader{background:#f6eddd;color:#37291c;border:1px solid #b29564;border-radius:8px;width:min(1190px,calc(100vw - 24px));height:min(90dvh,820px);box-shadow:0 25px 90px #30211666}
+.ganatra-reader .article-reader-toolbar,.ganatra-reader .article-reader-foot{background:#e4d2b2;color:#533c24;border:0;padding:10px 18px}
+.ganatra-reader .article-reader-close,.ganatra-reader .article-reader-foot button{color:#49341e;background:#f5e9d2;border:1px solid #aa8a5b}
+.ganatra-reader .article-reader-foot button:disabled{opacity:.4;cursor:not-allowed}
+.gl-reader-heading{padding:12px 22px 8px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex:0 0 auto}
+.gl-reader-heading h2{font:500 clamp(17px,2.1vw,27px)/1.2 Georgia,serif;color:#44321f;margin:0}
+.gl-reader-heading span{font:10px var(--mono);color:#745738;white-space:nowrap}
+.gl-spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);flex:1 1 auto;min-height:0;margin:10px 15px;border:6px solid #9d7545;border-radius:4px;overflow:hidden;background:#bda47c}
+.gl-leaf{min-width:0;min-height:0;overflow:auto;padding:clamp(18px,3vw,40px);background:linear-gradient(90deg,#dfc9a0,#fff8e7 9%,#fffaf0 88%,#d6bc91);color:#352b20;font:17px/1.6 Georgia,serif;overflow-wrap:anywhere;scrollbar-width:thin}
+.gl-leaf:nth-child(2){background:linear-gradient(90deg,#d5bd91,#fff8e7 12%,#fffaf0 90%,#e2cea7)}
+.gl-leaf p{white-space:pre-wrap;font:inherit;color:inherit;margin:0 0 14px}
+.gl-leaf h3{font:600 1.2em/1.3 Georgia,serif;color:#44321e;margin:0 0 13px}
+.gl-title-page{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:82%;gap:20px}
+.gl-title-page h3{font-size:clamp(22px,3vw,38px)}.gl-title-page .gl-star{font-size:44px;color:#98723d}
+.gl-page-no{display:block;text-align:center;margin-top:20px;color:#80613c;font:11px var(--mono)}
+.gl-reader-source{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;padding:0 20px 13px;flex:0 0 auto;color:#705d46;font:11px/1.35 var(--body)}
+.gl-reader-source a{color:#794f27;text-decoration:underline}.gl-spread.gl-turn{animation:glFlip .34s ease-out}
+@keyframes glFlip{from{opacity:.45;transform:perspective(1000px) rotateY(-3deg)}to{opacity:1;transform:none}}
+@media(max-width:900px){.gl-shelf{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 18px;padding:22px 14px 12px}.archive-v4 #writing .dvd-bookcase .gl-volume{height:clamp(164px,24vw,235px)}}
+@media(max-width:700px){.gl-spread{grid-template-columns:1fr;margin:8px;border-width:4px}.gl-leaf:nth-child(2){display:none}.gl-leaf{font-size:16px;padding:21px 16px}.gl-reader-heading{padding:8px 12px}.gl-reader-heading span{display:none}.ganatra-reader .article-reader-foot{gap:5px;padding:8px}.ganatra-reader .article-reader-foot button{font-size:9px;padding:8px}.ganatra-reader .article-reader-foot #articleReaderCount{font-size:9px;letter-spacing:0}.gl-reader-source{padding-inline:10px}}
+@media(max-width:450px){.archive-v4 #writing .dvd-cabinet{padding:8px}.archive-v4 #writing .dvd-bookcase{border-width:3px}.gl-shelf{gap:15px 12px;padding:18px 8px 9px}.archive-v4 #writing .dvd-bookcase .gl-volume{height:clamp(125px,37vw,165px)}.archive-v4 #writing .dvd-bookcase .gl-volume .dvd-case-title{font-size:clamp(10px,3.2vw,14px)}.archive-v4 #writing .gl-volume .dvd-case-category{font-size:6px}.archive-v4 #writing .gl-volume::after{width:6px;right:-6px}.archive-v4 #writing .gl-volume::before{width:6px;left:-3px}}
+@media(prefers-reduced-motion:reduce){.archive-v4 #writing .gl-volume,.archive-v4 #writing .gl-volume:hover{transform:none;transition:none}.gl-spread.gl-turn{animation:none}}
