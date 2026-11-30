@@ -265,3 +265,17 @@ html.sakura-cursor-enabled #articleReader[open] button:disabled,#articleReader[o
 @media(max-width:850px){.credential-frames{grid-template-columns:repeat(6,minmax(0,1fr));gap:25px 17px;padding:20px 18px 26px}.credential-frame:nth-child(n){grid-column:span 2;width:100%;transform:none}.credential-frame:last-child{grid-column:3/span 2}}
 @media(max-width:520px){.credential-frames{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px;padding:16px 12px 20px}.credential-frame:nth-child(n){grid-column:span 1;width:100%}.credential-wall-count{font-size:9px}.credential-caption{font-size:9px;padding-top:6px}.credential-moulding{padding:6px}.credential-lights{height:27px}.credential-hanger{height:15px;top:-11px}}
 @media(prefers-reduced-motion:reduce){.credential-frame,.credential-frame:hover,.credential-frame:focus-visible{transition:none;transform:none}}
+
+/* Frameless gallery: six compact certificates on the existing page surface. */
+#certificateWardrobe .credential-wall{background:none;border:0;border-radius:0;box-shadow:none;overflow:visible;isolation:auto}
+#certificateWardrobe .credential-frames{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px clamp(12px,1.6vw,23px);padding:22px 4px 6px;align-items:start}
+#certificateWardrobe .credential-frame:nth-child(n){grid-column:auto;width:100%;max-width:210px;align-self:start;transform:rotate(var(--wall-tilt,0deg))}
+#certificateWardrobe .credential-moulding{padding:7px;box-shadow:inset 0 0 0 1px #d9b07b,inset 0 0 0 3px #704b2e,2px 5px 8px #55371945}
+#certificateWardrobe .credential-mat{padding:4px;aspect-ratio:1.4;min-width:0}
+#certificateWardrobe .credential-mat img{width:100%;height:100%;object-fit:contain;min-height:0}
+#certificateWardrobe .credential-caption{font-size:10px;padding-top:7px;line-height:1.3}
+#certificateWardrobe .credential-hanger{height:17px;top:-13px}
+#certificateWardrobe .credential-frame:hover,#certificateWardrobe .credential-frame:focus-visible{transform:translateY(-3px) rotate(0)}
+@media(max-width:850px){#certificateWardrobe .credential-frames{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 16px}#certificateWardrobe .credential-frame:nth-child(n){max-width:190px;transform:none}}
+@media(max-width:520px){#certificateWardrobe .credential-frames{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px;padding:18px 2px 4px}#certificateWardrobe .credential-frame:nth-child(n){max-width:170px}#certificateWardrobe .credential-moulding{padding:5px}#certificateWardrobe .credential-mat{padding:3px}#certificateWardrobe .credential-caption{font-size:9px}}
+@media(prefers-reduced-motion:reduce){#certificateWardrobe .credential-frame:nth-child(n),#certificateWardrobe .credential-frame:hover,#certificateWardrobe .credential-frame:focus-visible{transform:none;transition:none}}
