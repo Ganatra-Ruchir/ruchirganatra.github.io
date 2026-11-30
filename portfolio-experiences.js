@@ -55,7 +55,7 @@ function numbered(n,total){return String(n).padStart(2,'0')+' / '+String(total).
   var body=scaffold(controls.left,1);
   if(body.clientHeight<32||body.clientWidth<40)return;
   var pages=[],parts=[],offset=0,startOffset=0;
-  function fits(){return body.scrollHeight<=body.clientHeight-5;}
+  function fits(){var last=body.lastElementChild;return body.scrollHeight<=body.clientHeight && (!last || last.getBoundingClientRect().bottom<=body.getBoundingClientRect().bottom-5);}
   function flush(){if(!parts.length)return;pages.push({parts:parts,offset:startOffset});parts=[];body.replaceChildren();startOffset=offset;}
   blocks().forEach(function(b){
    // Preserve all characters, including long URLs or unbroken strings.
