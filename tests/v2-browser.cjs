@@ -27,94 +27,48 @@ const server=http.createServer((req,res)=>{
   assert.equal(await p.locator('#workPrev').count(),1,'Project gallery remains intact');
   assert.equal(await p.locator('#workNav').count(),0,'Redundant project navigation strip is removed');
   assert.equal(await p.locator('#workProg').count(),0,'Redundant project progress strip is removed');
-  assert.equal(await p.locator('#miniList .mini-row').count(),11,'Original workbench source is preserved');
-  assert.equal(await p.locator('#writingList .wrow').count(),12,'Twelve verified Medium article links are retained');
-  assert.equal(await p.locator('#dvdRack .dvd-case').count(),12,'All twelve metallic cases render');
-  const shelf=await p.evaluate(()=>{
-    const rect=e=>e.getBoundingClientRect();
-    const left=rect(document.querySelector('.dvd-filled-bay'));
-    const empty=document.querySelector('.dvd-empty-bay'),right=rect(empty);
-    return {left,right,emptyChildren:empty.children.length,
-      cases:[...document.querySelectorAll('#dvdRack .dvd-case')].map(rect)};
-  });
-  assert.equal(shelf.emptyChildren,0,'Right shelf reserved and empty');
-  const allMedium=await p.locator('#writingList .wrow').evaluateAll(rows=>({
-    links:rows.map(r=>r.href),
-    titles:rows.map(r=>r.querySelector('.wt')?.textContent?.trim()),
-    caseTitles:[...document.querySelectorAll('#dvdRack .dvd-case-title')].map(n=>n.textContent)
-  }));
-  assert.equal(new Set(allMedium.links).size,12,'No duplicate Medium articles');
-  assert.ok(allMedium.links.every(x=>x.startsWith('https://ruchirganatra.medium.com/')),'Article shelf contains only verified Medium posts');
-  assert.equal(allMedium.caseTitles.length,12,'Every article has its own DVD spine');
-  const shelfLayout=await p.locator('#dvdRack').evaluate(el=>{
-    const cases=[...el.querySelectorAll('.dvd-case')];
-    const positions=cases.map(c=>({x:Math.round(c.getBoundingClientRect().x),y:Math.round(c.getBoundingClientRect().y)}));
-    const shelf=el.closest('.dvd-bookcase');
-    return {rows:new Set(positions.map(p=>p.y)).size,total:cases.length,
-      rowSetting:getComputedStyle(shelf).getPropertyValue('--dvd-rows').trim(),
-      cssLayout:getComputedStyle(el).display,
-      heights:positions.map(p=>p.y),
-      rightEmpty:!shelf.querySelector('.dvd-empty-bay').hasChildNodes()};
-  });
-  assert.equal(shelfLayout.cssLayout,'grid','Article cases form a CD/DVD shelf grid');
-  assert.equal(shelfLayout.rows,2,'Twelve articles are stored in two horizontal metal shelves');
-  assert.equal(shelfLayout.rowSetting,'2','New articles will generate more shelf rows');
-  assert.equal(shelfLayout.rightEmpty,true,'The right compartment remains empty');
-  assert.equal(shelfLayout.total,12,'Articles are never replaced by project cards');
-  const metallic=await p.locator('.dvd-cabinet').evaluate(el=>getComputedStyle(el).backgroundImage);
-  assert.match(metallic,/linear-gradient/,'Metallic brushed shelf finish is active');
-
-  assert.ok(shelf.left.right<=shelf.right.left+11,'Filled bay is on the left');
-  assert.ok(shelf.cases.every(r=>r.left>=shelf.left.left-2&&r.right<=shelf.left.right+2),'All twelve articles stay inside the left compartment');
-  assert.match(await p.locator('#dvdRack .dvd-case-title').nth(1).innerText(),/Classrooms/,'Readable metallic case title');
-  await p.locator('#dvdRack .dvd-case').first().click();
-  assert.equal(await p.locator('#articleReader').evaluate(d=>d.open),true,'Selecting a case opens the article viewer');
-  assert.match(await p.locator('#articleReaderTitle').innerText(),/document Q&A tool/i,'Selected published article title');
-  assert.match(await p.locator('#articleReaderLead').innerText(),/document question-and-answer/i,'Article summary is present');
-  assert.match(await p.locator('#articleReaderLink').getAttribute('href'),/medium.com/,'Full original Medium article link');
-  assert.equal(await p.locator('#articleArtFallback').isVisible(),true,'No invented banner for articles without images');
+  const workbench=await p.locator('#miniList .mini-row .mr-t').allTextContents();
+  assert.deepEqual(workbench,['Delhi Air Quality 2021–2024','Global GDP Dashboard','COVID-19 Global Analysis','NetGuard','CryptoFlow-Notify','SecureVault','Ransomware Canary Detector','Live from GitHub'],'Approved public workbench is preserved');
+  const protectedLink=/sashakt|diva[-_ ]|data-capture-salon|naroda-daily-activity|beneficiary-income/i;
+  assert.deepEqual(await p.locator('a[href]').evaluateAll(links=>links.map(a=>a.href).filter(h=>/sashakt|diva[-_ ]|data-capture-salon|naroda-daily-activity|beneficiary-income/i.test(h))),[],'No protected office links on homepage');
+  assert.equal(await p.locator('#writingList .wrow').count(),12,'Twelve published article links retained');
+  await p.locator('#dvdRack .gl-volume').last().waitFor({state:'visible'});
+  const books=await p.locator('#writingList .wrow').evaluateAll(rows=>({links:rows.map(r=>r.href),titles:rows.map(r=>r.querySelector('.wt').textContent.trim())}));
+  assert.equal(new Set(books.links).size,12,'No duplicate article links');
+  assert.ok(books.links.every(h=>new URL(h).hostname==='ruchirganatra.medium.com'),'Article source domain');
+  assert.equal(await p.locator('#dvdRack .gl-volume').count(),12,'Twelve interactive books');
+  assert.deepEqual(await p.locator('#dvdRack .gl-shelf').evaluateAll(rows=>rows.map(r=>r.querySelectorAll('.gl-volume').length)),[6,6],'Six books per shelf');
+  await p.locator('#dvdRack .gl-volume').first().click();
+  assert.equal(await p.locator('#articleReader').evaluate(d=>d.open),true,'Book opens in native dialog');
+  assert.equal(await p.locator('#articleReaderTitle').innerText(),books.titles[0],'Selected article title');
+  assert.equal(await p.locator('#articleReaderLink').getAttribute('href'),books.links[0],'Original article source retained');
+  await p.waitForFunction(()=>!document.querySelector('#articleReaderNext').disabled);
+  const firstPage=await p.locator('#articleReaderCount').innerText();
+  assert.match(firstPage,/Page 1/);
   await p.locator('#articleReaderNext').click();
-  assert.match(await p.locator('#articleReaderTitle').innerText(),/Classrooms/i,'Next article navigation');
+  await p.waitForFunction(previous=>document.querySelector('#articleReaderCount').textContent!==previous,firstPage);
+  assert.equal(await p.locator('#articleReaderTitle').innerText(),books.titles[0],'Turning pages retains the same article');
   await p.locator('#articleReaderPrev').click();
-  assert.match(await p.locator('#articleReaderTitle').innerText(),/document Q&A tool/i,'Previous article navigation');
+  await p.waitForFunction(previous=>document.querySelector('#articleReaderCount').textContent===previous,firstPage);
   await p.keyboard.press('Escape');
-  assert.equal(await p.locator('#articleReader').evaluate(d=>d.open),false,'Escape closes reader');
-  assert.equal(await p.evaluate(()=>document.activeElement?.getAttribute('data-article-index')),'0','Keyboard focus returns to selected case');
-  assert.equal(await p.locator('#certificateShelf .cw-sleeve').count(),10,'All imported credentials are available');
-  if(await p.locator('#certificateWardrobe').evaluate(el=>el.classList.contains('cw-is-open'))){
-    await p.locator('#cabinetToggle').click();
-  }
-  assert.equal(await p.locator('#cwCabinetContent').evaluate(el=>el.inert),true,'Closed wardrobe is inert');
-  assert.equal(await p.locator('#cwFeaturedOpen').isDisabled(),true,'Closed wardrobe prevents certificate access');
-  const cabinet=await p.evaluate(()=>{
-    const r=document.querySelector('.archive-v4 .cw-cabinet').getBoundingClientRect();
-    return {width:r.width,height:r.height};
-  });
-  assert.ok(cabinet.width>cabinet.height,'Certificate exhibit remains landscape');
-  await p.locator('#certificateWardrobe').scrollIntoViewIfNeeded();
-  await p.waitForTimeout(150);
-  if(!await p.locator('#certificateWardrobe').evaluate(el=>el.classList.contains('cw-is-open'))){
-    await p.locator('#cabinetToggle').click();
-  }
-  await p.waitForTimeout(250);
-  assert.equal(await p.locator('#certificateWardrobe').evaluate(el=>el.classList.contains('cw-is-open')),true,'Wardrobe opens when requested or on first intersection');
-  assert.equal(await p.locator('#cwFeaturedOpen').isEnabled(),true,'Certificate controls unlock only after opening');
-  assert.equal(await p.locator('#cwFeaturedImage').evaluate(el=>el.complete&&el.naturalWidth>0),true,'True certificate image loads');
-  await p.locator('#cwShelfNext').click();
-  assert.match(await p.locator('#cwFeaturedTitle').innerText(),/Ads Measurement/i,'Shelf navigation chooses next certificate');
-  await p.locator('#certificateShelf .cw-sleeve').nth(6).click();
-  assert.match(await p.locator('#cwFeaturedTitle').innerText(),/Data Visualization/i,'Choosing a sleeve displays its full-sized image');
-  await p.locator('#cwFeaturedOpen').click();
-  assert.equal(await p.locator('#certificateViewer').evaluate(el=>el.open),true,'Large preview opens from selected certificate');
-  await p.locator('#cwViewerPreview img').waitFor({state:'visible',timeout:10000});
+  await p.waitForFunction(()=>!document.querySelector('#articleReader').open);
+  await p.waitForFunction(()=>document.activeElement?.getAttribute('data-article-index')==='0');
+  const frames=p.locator('#certificateWardrobe .credential-frame');
+  assert.equal(await frames.count(),10,'All ten credentials retained');
+  const certLinks=await frames.evaluateAll(items=>items.map(a=>a.getAttribute('href')));
+  assert.equal(new Set(certLinks).size,10,'Distinct original credentials');
+  assert.ok(certLinks.every(h=>h.startsWith('certificates/')&&!protectedLink.test(h)),'Local certificate originals');
+  await frames.nth(6).click();
+  assert.equal(await p.locator('#certificateViewer').evaluate(d=>d.open),true,'Credential opens in viewer');
+  assert.match(await p.locator('#cwViewerTitle').innerText(),/Data Visualization/);
+  await p.waitForFunction(()=>{const img=document.querySelector('#cwViewerPreview img');return img&&img.complete&&img.naturalWidth>0;});
+  await p.locator('#cwNext').click();
+  assert.match(await p.locator('#cwViewerTitle').innerText(),/Python/);
+  await p.locator('#cwPrevious').click();
+  assert.match(await p.locator('#cwViewerTitle').innerText(),/Data Visualization/);
   await p.keyboard.press('Escape');
-  assert.equal(await p.locator('#certificateViewer').evaluate(el=>el.open),false,'Escape closes certificate dialog');
-  await p.locator('#cabinetToggle').click();
-  assert.equal(await p.locator('#certificateWardrobe').evaluate(el=>el.classList.contains('cw-is-open')),false,'Wardrobe closes on request');
-  assert.equal(await p.locator('#cwCabinetContent').evaluate(el=>el.inert),true,'Closing blocks all certificates');
-  assert.equal(await p.locator('#cwFeaturedOpen').isDisabled(),true,'Closing disables full-size preview');
-  await p.waitForTimeout(220);
-  assert.equal(await p.locator('#certificateWardrobe').evaluate(el=>el.classList.contains('cw-is-open')),false,'Observer respects manual closure');
+  await p.waitForFunction(()=>!document.querySelector('#certificateViewer').open);
+  await p.waitForFunction(()=>document.activeElement?.getAttribute('data-cert-index')==='6');
   await p.goto(base+'/plan-project.html',{waitUntil:'domcontentloaded'});
   assert.equal(await p.locator('#client-studio').count(),1,'Standalone planner renders');
   assert.equal(await p.locator('a.plan-back[href="/"]').count(),1,'Return to portfolio is available');
@@ -148,6 +102,6 @@ const server=http.createServer((req,res)=>{
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,'Planner mobile horizontal overflow');
   await p.goto(base+'/',{waitUntil:'domcontentloaded'});
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,'Portfolio mobile horizontal overflow');
-  console.log('Twelve metallic Medium article cases, empty right bay, reader, credentials, projects and planner checks passed.');
+  console.log('Public workbench, paginated article library, credential wall, projects and planner checks passed.');
  }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
 })().catch(e=>{console.error(e);process.exitCode=1;});
