@@ -1453,7 +1453,7 @@ html:not([data-theme="dark"]) .work-nav button.on{ opacity:1; }
 
     <div class="hero-bottom">
       <div class="hero-para" data-rv="up">
-        <p class="lede">I’m Ruchir Ganatra, a data analyst in Ahmedabad. I investigate why numbers change and build reporting tools that help teams decide what to do next.</p>
+        <p class="lede">I’m Ruchir Ganatra, a data analyst in Ahmedabad. I find out why numbers change and build tools that help teams decide what to do next.</p>
       </div>
       <div class="hero-cta" data-rv="up">
         <a class="btn solid" href="#work" data-mag><span class="t">See the work</span><span class="ar">↗</span></a>
@@ -1512,8 +1512,8 @@ html:not([data-theme="dark"]) .work-nav button.on{ opacity:1; }
         <p class="about-statement" id="statement" data-words>One learner signs up for three courses. How many people did we reach?</p>
 
         <div style="margin-top:clamp(24px,3.4vw,44px); display:grid; gap:16px; max-width:62ch;" data-rv="up">
-          <p class="body-md">At Elixir Foundation in Ahmedabad, I work with field teams to check programme records and automate reports. In this example, the training team needs to see three enrolments. The reach report should count one person.</p>
-          <p class="body-md"><strong>How I check the count</strong> — I group records by learner ID, flag missing IDs for review and reconcile the totals with field teams. Then I show enrolments and unique learners side by side.</p><a id="case-jump" href="#case-studies">Explore three case studies ↓</a>
+          <p class="body-md">At Elixir Foundation in Ahmedabad, I work with field teams to check programme records and automate reports. Here, one person signed up for three courses. So I count one learner and three enrolments.</p>
+          <p class="body-md"><strong>How I check the count</strong> — I use learner IDs to avoid counting anyone twice. If an ID is missing, I check with the field team. I show both counts in the report.</p><a id="case-jump" href="#case-studies">Explore three case studies ↓</a>
         </div>
 
         <div class="about-cols">
@@ -1558,9 +1558,9 @@ html:not([data-theme="dark"]) .work-nav button.on{ opacity:1; }
 @media(max-width:820px){.rg-cases{grid-template-columns:1fr;gap:36px}}
 </style>
 <span class="label">Selected case studies</span><h2 id="case-heading">How I read the numbers</h2>
-<div class="rg-cases"><article><span class="label">Delhi air quality</span><h3>Did October get cleaner?</h3><b>223 → 166</b><p>Delhi’s mean October AQI fell by 57 points from 2025 to 2026. Matching months helps account for seasonality. One month alone can’t establish a year-round trend.</p><a href="https://delhi-aqi-analysis-2021-2024.vercel.app/" target="_blank" rel="noopener">Explore Delhi AQI ↗</a></article>
+<div class="rg-cases"><article><span class="label">Delhi air quality</span><h3>Was Delhi’s air cleaner in October 2026?</h3><b>223 → 166</b><p>Delhi’s average air quality index (AQI) fell 57 points, from 223 in October 2025 to 166 in October 2026. A lower score means cleaner air. We need more months to judge the whole year.</p><a href="https://delhi-aqi-analysis-2021-2024.vercel.app/" target="_blank" rel="noopener">Explore Delhi AQI ↗</a></article>
 <article><span class="label">Education Atlas</span><h3>What does the national average hide?</h3><b>12.6 pts</b><p>India’s 2025 literacy rate was 81.1%. The gap between male and female literacy rates was 12.6 percentage points. Compare states to see where that gap is wider.</p><a href="https://india-education-gap-analysis.vercel.app/" target="_blank" rel="noopener">Compare states ↗</a></article>
-<article><span class="label">Backstop</span><h3>What slipped past the model?</h3><b>32 of 97</b><p>The model caught 65 fraud cases and raised one false alarm on held-out data. Before lowering the threshold, I’d compare the cost of missed fraud with the extra alerts a team could review.</p><a href="https://github.com/Ganatra-Ruchir/Backstop-1.0.0-/blob/main/docs/MODEL_CARD.md" target="_blank" rel="noopener">Read the model card ↗</a></article></div></section>
+<article><span class="label">Backstop</span><h3>How many fraud cases did the model miss?</h3><b>32 of 97</b><p>I tested the model on 97 fraud cases it had never seen. It caught 65 and missed 32. It also raised one false alarm. Could the team handle more alerts to catch more fraud?</p><a href="https://github.com/Ganatra-Ruchir/Backstop-1.0.0-/blob/main/docs/MODEL_CARD.md" target="_blank" rel="noopener">Read the model card ↗</a></article></div></section>
 <section class="band" id="toolkit">
   <div class="shell">
     <div class="sec-head">
@@ -1806,7 +1806,7 @@ html:not([data-theme="dark"]) .work-nav button.on{ opacity:1; }
           </div>
           <h3>Literacy Gap Analysis</h3>
           <div class="sub">Do higher literacy rates go with smaller gender gaps?</div>
-          <p class="txt"><strong>In the historical state data, yes.</strong> Higher literacy was associated with smaller gender gaps (r ≈ −0.74). I excluded missing observations. The updated atlas separates the historical analysis from its 2025 literacy figures.</p>
+          <p class="txt"><strong>Yes, in the older data.</strong> States with higher literacy rates tended to have smaller gaps between men and women (r ≈ −0.74). I left out missing values. The dashboard shows the 2025 figures separately.</p>
           <div class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">Matplotlib</span><span class="chip">pytest</span><span class="chip">UDISE</span></div>
           <div class="panel-links">
             <a class="btn solid" href="https://india-education-gap-analysis.vercel.app/" target="_blank" rel="noopener" data-mag><span class="t">Open live</span><span class="ar">↗</span></a>
@@ -1834,7 +1834,7 @@ html:not([data-theme="dark"]) .work-nav button.on{ opacity:1; }
           </div>
           <h3>Backstop</h3>
           <div class="sub">Fraud detection built around real-world cost</div>
-          <p class="txt"><strong>Would the model catch fraud on later transactions?</strong> Average precision fell from 0.847 on a random split to 0.798 on a chronological split. At the selected threshold, it flagged 65 of 97 frauds with one false alarm. The 32 missed cases show the cost of keeping the review queue small.</p>
+          <p class="txt"><strong>Would the model catch fraud on later transactions?</strong> When I tested on newer transactions instead of a random sample, average precision fell from 0.847 to 0.798. The model caught 65 of 97 fraud cases, missed 32 and raised one false alarm.</p>
           <div class="chips"><span class="chip">Python</span><span class="chip">XGBoost</span><span class="chip">scikit-learn</span><span class="chip">SHAP</span><span class="chip">FastAPI</span><span class="chip">Docker</span></div>
           <div class="panel-links">
             <a class="btn solid" href="https://github.com/Ganatra-Ruchir/Backstop-1.0.0-" target="_blank" rel="noopener" data-mag><span class="t">Source &amp; case study</span><span class="ar">&#8599;</span></a>
@@ -2035,7 +2035,7 @@ html:not([data-theme="dark"]) .work-nav button.on{ opacity:1; }
     <div class="contact-mail">
       <h2 class="contact-huge grad-text line-mask"><span>something.</span></h2>
     </div>
-    <p class="lede contact-sub" data-rv="up">Which number does your team keep double-checking? Tell me what you need to decide. I’m available for freelance dashboard, SQL and reporting automation projects.</p>
+    <p class="lede contact-sub" data-rv="up">Need help with a report or dashboard? I take on freelance work in SQL, dashboards and automated reports.</p>
     <div class="contact-row">
       <div class="footword" aria-hidden="true">GANATRA</div>
       <div data-rv="up">
