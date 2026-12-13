@@ -1453,7 +1453,7 @@ html:not([data-theme="dark"]) .work-nav button.on{ opacity:1; }
 
     <div class="hero-bottom">
       <div class="hero-para" data-rv="up">
-        <p class="lede">I’m Ruchir Ganatra, a data analyst in Ahmedabad. I use Python, SQL and Power BI to check programme data, automate reports and build dashboards for field teams.</p>
+        <p class="lede">I’m Ruchir Ganatra, a data analyst in Ahmedabad. I investigate why numbers change and build reporting tools that help teams decide what to do next.</p>
       </div>
       <div class="hero-cta" data-rv="up">
         <a class="btn solid" href="#work" data-mag><span class="t">See the work</span><span class="ar">↗</span></a>
@@ -1509,11 +1509,11 @@ html:not([data-theme="dark"]) .work-nav button.on{ opacity:1; }
       </div>
 
       <div class="about-body">
-        <p class="about-statement" id="statement" data-words>I like data that leads to a decision, not another dashboard. I turn messy records into systems people can trust and use.</p>
+        <p class="about-statement" id="statement" data-words>One learner signs up for three courses. How many people did we reach?</p>
 
         <div style="margin-top:clamp(24px,3.4vw,44px); display:grid; gap:16px; max-width:62ch;" data-rv="up">
-          <p class="body-md">I'm based in Ahmedabad, studying B.Tech IT at Aditya Silver Oak Institute of Technology. At Elixir Foundation, I work as a <strong style="color:var(--fg)">Data & Digital Systems Analyst</strong>, turning beneficiary and programme records into reporting teams can act on.</p>
-          <p class="body-md">A question I often ask is how many people a programme actually reached. One learner can enrol in several courses, so I check identifiers and report unique learners separately from enrolments.</p>
+          <p class="body-md">At Elixir Foundation in Ahmedabad, I work with field teams to check programme records and automate reports. In this example, the training team needs to see three enrolments. The reach report should count one person.</p>
+          <p class="body-md"><strong>How I check the count</strong> — I group records by learner ID, flag missing IDs for review and reconcile the totals with field teams. Then I show enrolments and unique learners side by side.</p><a id="case-jump" href="#case-studies">Explore three case studies ↓</a>
         </div>
 
         <div class="about-cols">
@@ -1545,6 +1545,22 @@ html:not([data-theme="dark"]) .work-nav button.on{ opacity:1; }
 </section>
 
 <!-- ============ 02 TOOLKIT ============ -->
+<section class="shell" id="case-studies" aria-labelledby="case-heading">
+<style>
+#case-studies{padding-block:clamp(32px,5vw,76px);color:var(--fg);scroll-margin-top:80px}
+#case-heading{font:600 clamp(30px,4vw,62px)/1.1 var(--head);letter-spacing:-.045em;margin:16px 0 32px}
+.rg-cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,52px)}
+.rg-cases article{border-top:1px solid currentColor;padding-top:22px;display:flex;flex-direction:column;align-items:start}
+.rg-cases h3{font:600 clamp(20px,1.7vw,28px)/1.2 var(--head);margin:14px 0;letter-spacing:-.025em}
+.rg-cases b{font:500 clamp(35px,3.7vw,64px)/1.15 var(--head);letter-spacing:-.05em;color:var(--accent)}
+.rg-cases p{font-size:16px;line-height:1.62;margin:14px 0 22px}
+.rg-cases a,#case-jump{margin-top:auto;color:inherit;text-decoration:underline;text-underline-offset:5px;font-weight:600}
+@media(max-width:820px){.rg-cases{grid-template-columns:1fr;gap:36px}}
+</style>
+<span class="label">Selected case studies</span><h2 id="case-heading">How I read the numbers</h2>
+<div class="rg-cases"><article><span class="label">Delhi air quality</span><h3>Did October get cleaner?</h3><b>223 → 166</b><p>Delhi’s mean October AQI fell by 57 points from 2025 to 2026. Matching months helps account for seasonality. One month alone can’t establish a year-round trend.</p><a href="https://delhi-aqi-analysis-2021-2024.vercel.app/" target="_blank" rel="noopener">Explore Delhi AQI ↗</a></article>
+<article><span class="label">Education Atlas</span><h3>What does the national average hide?</h3><b>12.6 pts</b><p>India’s 2025 literacy rate was 81.1%. The gap between male and female literacy rates was 12.6 percentage points. Compare states to see where that gap is wider.</p><a href="https://india-education-gap-analysis.vercel.app/" target="_blank" rel="noopener">Compare states ↗</a></article>
+<article><span class="label">Backstop</span><h3>What slipped past the model?</h3><b>32 of 97</b><p>The model caught 65 fraud cases and raised one false alarm on held-out data. Before lowering the threshold, I’d compare the cost of missed fraud with the extra alerts a team could review.</p><a href="https://github.com/Ganatra-Ruchir/Backstop-1.0.0-/blob/main/docs/MODEL_CARD.md" target="_blank" rel="noopener">Read the model card ↗</a></article></div></section>
 <section class="band" id="toolkit">
   <div class="shell">
     <div class="sec-head">
@@ -1735,7 +1751,7 @@ html:not([data-theme="dark"]) .work-nav button.on{ opacity:1; }
             <span class="panel-flag">Latest · Live</span>
           </div>
           <h3>DocuSense AI</h3>
-          <div class="sub">Private document answers — no cloud uploads</div>
+          <div class="sub">Can you question a document without uploading it?</div>
           <p class="txt"><strong>Private document Q&amp;A, entirely in your browser.</strong> Open files, search by meaning and get answers without sending sensitive data to a server. On-device models handle retrieval and answer extraction, while role-based filtering and a six-question test suite check access, accuracy and speed.</p>
           <div class="chips"><span class="chip">Transformers.js</span><span class="chip">ONNX / WASM</span><span class="chip">PDF.js</span><span class="chip">Vanilla JS</span><span class="chip">RAG</span></div>
           <div class="panel-links">
@@ -1763,7 +1779,7 @@ html:not([data-theme="dark"]) .work-nav button.on{ opacity:1; }
             <span class="panel-flag">Flagship · Live</span>
           </div>
           <h3>SkyRecon</h3>
-          <div class="sub">Live threat monitoring in one dashboard</div>
+          <div class="sub">Which alerts deserve a closer look?</div>
           <p class="txt"><strong>Threat signals, one clear view.</strong> SkyRecon brings live IOC feeds, automated detection and ML-ranked alerts into a role-based dashboard. Built with Python, React and TypeScript to help security analysts spot threats and focus on what needs attention.</p>
           <div class="chips"><span class="chip">Python</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Flask / FastAPI</span><span class="chip">SQLite</span></div>
           <div class="panel-links">
@@ -1789,8 +1805,8 @@ html:not([data-theme="dark"]) .work-nav button.on{ opacity:1; }
             <span class="panel-flag">Real data · Live</span>
           </div>
           <h3>Literacy Gap Analysis</h3>
-          <div class="sub">India's education gaps, backed by real data</div>
-          <p class="txt"><strong>Where are literacy gaps widest?</strong> Across states with reported data, literacy ranged from 63.8% in Bihar to 93.9% in Kerala. Higher literacy was associated with smaller gender gaps (r ≈ −0.74). I excluded Telangana’s missing figures so they wouldn’t appear as zero.</p>
+          <div class="sub">Do higher literacy rates go with smaller gender gaps?</div>
+          <p class="txt"><strong>In the historical state data, yes.</strong> Higher literacy was associated with smaller gender gaps (r ≈ −0.74). I excluded missing observations. The updated atlas separates the historical analysis from its 2025 literacy figures.</p>
           <div class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">Matplotlib</span><span class="chip">pytest</span><span class="chip">UDISE</span></div>
           <div class="panel-links">
             <a class="btn solid" href="https://india-education-gap-analysis.vercel.app/" target="_blank" rel="noopener" data-mag><span class="t">Open live</span><span class="ar">↗</span></a>
@@ -1887,14 +1903,14 @@ html:not([data-theme="dark"]) .work-nav button.on{ opacity:1; }
       <div class="mini-list" id="miniList">
         <div class="mini-row" data-rv="up">
           <span class="mr-i">/01</span>
-          <span class="mr-t">Delhi Air Quality 2021–2024</span>
-          <span class="mr-desc">Compare the same months across 2021–24 and check missing values before interpreting changes across 1,461 days.</span>
+          <span class="mr-t">Delhi Air Quality</span>
+          <span class="mr-desc">Did Delhi’s air improve? Compare matching months through November 2026.</span>
           <span class="mr-go"><a href="https://delhi-aqi-analysis-2021-2024.vercel.app/" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/Ganatra-Ruchir/delhi-aqi-analysis-2021-2024" target="_blank" rel="noopener">Code</a></span>
         </div>
         <div class="mini-row" data-rv="up">
           <span class="mr-i">/02</span>
           <span class="mr-t">Global GDP Dashboard</span>
-          <span class="mr-desc">Compare economies using the 2023 snapshot. Change growth assumptions to see how a scenario affects the totals.</span>
+          <span class="mr-desc">How do country rankings change when you compare total GDP with GDP per person?</span>
           <span class="mr-go"><a href="https://github.com/Ganatra-Ruchir/global-gdp-dashboard" target="_blank" rel="noopener">Code ↗</a></span>
         </div>
         <div class="mini-row" data-rv="up">
@@ -2019,7 +2035,7 @@ html:not([data-theme="dark"]) .work-nav button.on{ opacity:1; }
     <div class="contact-mail">
       <h2 class="contact-huge grad-text line-mask"><span>something.</span></h2>
     </div>
-    <p class="lede contact-sub" data-rv="up">Available for focused freelance work in dashboards, SQL, Google Sheets automation and reporting. Got messy data or a workflow to fix? Let's talk.</p>
+    <p class="lede contact-sub" data-rv="up">Which number does your team keep double-checking? Tell me what you need to decide. I’m available for freelance dashboard, SQL and reporting automation projects.</p>
     <div class="contact-row">
       <div class="footword" aria-hidden="true">GANATRA</div>
       <div data-rv="up">
