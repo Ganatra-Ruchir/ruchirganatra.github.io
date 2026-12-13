@@ -1,16 +1,16 @@
-> **V2 upgrade:** [feature ledger, usage and validation](V2_RELEASE.md).
+> **V2 upgrade:** [features, instructions and tests](V2_RELEASE.md).
 
 # Ruchir Ganatra — portfolio
 
-Data analysis, Python automation and web projects by Ruchir Ganatra, Ahmedabad, India.
+I’m Ruchir Ganatra, a data analyst in Ahmedabad, India. This site shows how I use data, automate work with Python and build web apps.
 
-- [Ruchir Ganatra — official portfolio](https://ruchirganatra-github-io.vercel.app/)
+- [Ruchir Ganatra — official portfolio](https://ruchir-ganatra.vercel.app/)
 - [GitHub](https://github.com/Ganatra-Ruchir)
 - [LinkedIn](https://www.linkedin.com/in/ruchir-ganatra-61a2a2358/)
 
 ## Featured projects
 
-- [DocuSense AI](https://github.com/Ganatra-Ruchir/docusense-ai): browser-based document parsing, semantic retrieval and extractive question answering.
+- [DocuSense AI](https://github.com/Ganatra-Ruchir/docusense-ai): find answers in your documents without uploading them.
 - [SkyRecon](https://github.com/Ganatra-Ruchir/skyrecon): cybersecurity dashboard project.
 - [Backstop](https://github.com/Ganatra-Ruchir/Backstop-1.0.0-): fraud detection project.
 
