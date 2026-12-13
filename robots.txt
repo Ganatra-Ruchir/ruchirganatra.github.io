@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ruchirganatra-github-io.vercel.app/sitemap.xml
+Sitemap: https://ruchir-ganatra.vercel.app/sitemap.xml
